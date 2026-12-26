@@ -43,9 +43,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
 
@@ -61,7 +61,7 @@ jobs:
             ext/beatrice-native -> target
 
       - name: Cache NSH packages & Rust describe/build targets
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.nsh/nshms
@@ -122,7 +122,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -138,13 +138,13 @@ jobs:
 
       - name: Setup Node (full Windows NSH test dispatch)
         if: github.event_name == 'workflow_dispatch' && inputs.run_windows_nsh_tests
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
       - name: Cache NSH packages & Rust targets (Windows dispatch)
         if: github.event_name == 'workflow_dispatch' && inputs.run_windows_nsh_tests
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.nsh/nshms
