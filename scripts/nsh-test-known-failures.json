@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "3e4edae",
+  "nshVersion": "v0.11.1",
+  "description": "Pre-existing baseline nsh test failures on master (NSH v0.11.1). New failures fail CI; fixed entries MUST be removed from this list. Never skip or delete tests.",
+  "minTotalCases": 1165,
+  "knownFailures": []
+}

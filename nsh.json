@@ -1,0 +1,37 @@
+{
+  "name": "Beatrice",
+  "id": "ai.beatrice.client",
+  "version": "0.1.0",
+  "build": 1,
+  "nsh": ">=0.11, <0.12",
+  "icon": "assets/brand/app-icon.png",
+  "singleInstance": true,
+  "capabilities": {
+    "network": { "hosts": ["*"] },
+    "webview": { "hosts": ["*"] },
+    "openUrl": { "schemes": ["https", "http", "x-apple.systempreferences"] },
+    "fs": { "read": ["${cacheDir}/chat-files"], "write": ["${cacheDir}/chat-files"] },
+    "clipboard": true,
+    "picker": true,
+    "notifications": true,
+    "audio": true,
+    "application": true,
+    "windows": {
+      "kinds": ["normal", "dialog", "panel", "popup", "overlay"],
+      "overlay": true
+    }
+  },
+  "window": {
+    "title": "Beatrice",
+    "defaultSize": { "width": 1280, "height": 820 },
+    "minSize": { "width": 800, "height": 600 },
+    "titleBar": { "style": "hidden", "height": 46 }
+  },
+  "dependencies": {
+    "beatrice-native": {
+      "path": "ext/beatrice-native"
+    },
+    "nsh-icon": "^0.2.4",
+    "nsh-icon-lucide": "^0.2.4"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "edd6d2f",
+  "generatedAt": "2026-12-25",
+  "baseline": {
+    "entryJsBytes": 662144,
+    "entryNshcBytes": 1029940,
+    "totalEagerJsBytes": 2991846,
+    "totalEagerNshcBytes": 3821190,
+    "deferredChunkCount": 86,
+    "assetCount": 113
+  },
+  "maxEntryJsBytes": 680924,
+  "maxEntryNshcBytes": 1071092,
+  "maxTotalEagerJsBytes": 3081602,
+  "maxTotalEagerNshcBytes": 3935826,
+  "minDeferredChunks": 84,
+  "maxAssetCount": 113,
+  "mustStayDeferredPrefixes": [
+    "TeamWorkspace",
+    "SettingsView",
+    "wallpaperAssets",
+    "claudeRuntime",
+    "codexRuntime",
+    "LoginView",
+    "en-US",
+    "zh-TW",
+    "extraBuiltinThemes",
+    "pinyinTable",
+    "demoMode"
+  ]
+}

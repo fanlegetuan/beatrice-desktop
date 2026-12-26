@@ -1,0 +1,44 @@
+Beatrice Native Desktop Client (`beatrice-client-nsh`)
+Copyright 2026 Beatrice Native Client Contributors
+
+This project is an independent native desktop client implementation for
+Beatrice (https://github.com/Lickks/beatrice), built with Native Shell (`nsh`)
+and Rust (`beatrice-native`). It is wire-compatible with the upstream Beatrice
+Control Plane and Execution Node servers without modifying backend services.
+
+===============================================================================
+Upstream Attribution: Beatrice
+===============================================================================
+Portions of this project — including API/RPC protocol contracts, UI/UX design,
+prompt and tool definitions (`src/agent/upstream/`, `src/desktop-tools/definitions/`),
+theme token palettes, and visual assets (`assets/`) — are ported or derived from:
+
+  Beatrice
+  https://github.com/Lickks/beatrice
+  Licensed under the Apache License, Version 2.0
+
+Major modifications in this derivative work include rewriting the desktop
+client from Electron/React onto Native Shell (GPUI / Win32 / AppKit / GTK)
+and Rust (`ext/beatrice-native`).
+
+===============================================================================
+Upstream Attribution: Cindy (retained per Apache-2.0 Section 4(d))
+===============================================================================
+Cindy
+Copyright 2026 XD Inc.
+
+This product includes software developed by XD Inc.
+
+Third-party components distributed with this product retain their own
+copyright and license terms.
+
+===============================================================================
+Third-Party Components & Bundled Fonts
+===============================================================================
+Third-party libraries and bundled assets retain their original licenses,
+including but not limited to:
+- Native Shell (`nsh`, `nsh-core`, `nsh-icon`, `nsh-icon-lucide`)
+- Inter Variable & JetBrains Mono Variable (SIL Open Font License 1.1;
+  `assets/fonts/LICENSE-Inter-OFL.txt`, `assets/fonts/LICENSE-JetBrainsMono-OFL.txt`)
+- KaTeX / RaTeX math font pack (`ext/beatrice-native/fonts/katex.LICENSE.txt`)
+- Rust crates listed in `ext/beatrice-native/Cargo.toml` and `Cargo.lock`

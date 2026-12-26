@@ -1,0 +1,184 @@
+name: CI Checks
+
+# Runs fast, deterministic checks on every push and pull request:
+#   1. node scripts/arch-guard.mjs
+#   2. node scripts/parity-audit.mjs --strict-guards (AWB hide-list, i18n/brand guards, critical wiring, 0 unused transport exports)
+#   3. nsh check
+#   4. node scripts/bundle-budget.mjs --build
+#   5. Pure-Node tooling, dev-proxy, and release-check unit tests (6 suites)
+#   6. Rust native extension unit tests (`cargo test --lib`) on Linux AND Windows (verifying #[cfg(windows)] FFI)
+#   7. Rust wasm32 target compilation check (`cargo check --target wasm32-unknown-unknown`)
+#
+# Optional on-demand Windows full `nsh test` run (`workflow_dispatch` with `run_windows_nsh_tests=true`):
+#   - Full `nsh test` on `ubuntu-24.04` cannot verify real GPUI/Win32 rendering, WebView2 HWND Z-order,
+#     Windows IME, or pixel screenshots, and building the headless test host previously required freeing
+#     ~28 GB on Ubuntu runners. Full `nsh test --junit` + `--max-effect-warnings 0` therefore runs locally
+#     on Windows or on demand via `workflow_dispatch` on `windows-latest`.
+#   - Dual-repo reference diff (`node scripts/parity-audit.mjs --ref ../beatrice/client --strict-guards`)
+#     requires the private sibling checkout `../beatrice/client` and is run locally alongside CI's target guards.
+
+env:
+  NSH_VERSION: v0.11.1
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_windows_nsh_tests:
+        description: "Run full Windows NSH test suite (with JUnit & 0 effect-warning gate)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Static checks, Node & Rust tests (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: linux-checks-${{ env.NSH_VERSION }}
+          cache-on-failure: true
+          workspaces: |
+            ext/beatrice-native -> target
+
+      - name: Cache NSH packages & Rust describe/build targets
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.nsh/nshms
+            .nsh/rust/target
+            .nsh/rust-describe/target
+          key: nsh-checks-${{ runner.os }}-${{ env.NSH_VERSION }}-${{ hashFiles('nsh.json', 'nsh.lock', 'ext/beatrice-native/Cargo.lock') }}
+          restore-keys: |
+            nsh-checks-${{ runner.os }}-${{ env.NSH_VERSION }}-
+
+      - name: Install NSH CLI (${{ env.NSH_VERSION }})
+        uses: native-shell/setup-nsh@v1
+        with:
+          version: ${{ env.NSH_VERSION }}
+
+      - name: Verify pinned NSH version
+        run: |
+          EXPECTED="${NSH_VERSION#v}"
+          ACTUAL="$(nsh --version)"
+          echo "$ACTUAL"
+          echo "$ACTUAL" | grep -Fq "$EXPECTED"
+
+      - name: Seed .nsh Rust workspace Cargo.lock (pin nsh-core 0.11.1)
+        run: |
+          mkdir -p .nsh/rust .nsh/rust-describe
+          [ -f .nsh/rust/Cargo.lock ] || cp ext/beatrice-native/Cargo.lock .nsh/rust/Cargo.lock
+          [ -f .nsh/rust-describe/Cargo.lock ] || cp ext/beatrice-native/Cargo.lock .nsh/rust-describe/Cargo.lock
+
+      - name: Architecture & import-graph guard
+        run: node scripts/arch-guard.mjs
+
+      - name: Parity, AWB hide-list, i18n & dead-transport guards
+        run: node scripts/parity-audit.mjs --strict-guards
+
+      - name: Type-check & verify Rust bindings
+        run: nsh check
+
+      - name: Startup split bundle budget
+        run: node scripts/bundle-budget.mjs --build
+
+      - name: Pure-Node tooling, dev-proxy & release-check tests
+        run: >-
+          node --test
+          scripts/arch-guard.test.mjs
+          scripts/bundle-budget.test.mjs
+          scripts/check-nsh-test-junit.test.mjs
+          scripts/rename-brand.test.mjs
+          scripts/verify-windows-release.test.mjs
+          tools/dev-proxy/proxy.test.mjs
+
+      - name: Rust native unit tests (Linux)
+        run: cargo test --manifest-path ext/beatrice-native/Cargo.toml --lib
+
+      - name: Rust wasm32 target check
+        run: cargo check --manifest-path ext/beatrice-native/Cargo.toml --target wasm32-unknown-unknown
+
+  windows-native:
+    name: Rust native FFI tests (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: windows-native-tests
+          cache-on-failure: true
+          workspaces: |
+            ext/beatrice-native -> target
+
+      - name: Rust native unit tests (Windows FFI)
+        run: cargo test --manifest-path ext/beatrice-native/Cargo.toml --lib
+
+      - name: Setup Node (full Windows NSH test dispatch)
+        if: github.event_name == 'workflow_dispatch' && inputs.run_windows_nsh_tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cache NSH packages & Rust targets (Windows dispatch)
+        if: github.event_name == 'workflow_dispatch' && inputs.run_windows_nsh_tests
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.nsh/nshms
+            .nsh/rust/target
+            .nsh/rust-describe/target
+          key: nsh-checks-${{ runner.os }}-${{ env.NSH_VERSION }}-${{ hashFiles('nsh.json', 'nsh.lock', 'ext/beatrice-native/Cargo.lock') }}
+          restore-keys: |
+            nsh-checks-${{ runner.os }}-${{ env.NSH_VERSION }}-
+
+      - name: Install NSH CLI (${{ env.NSH_VERSION }}, Windows)
+        if: github.event_name == 'workflow_dispatch' && inputs.run_windows_nsh_tests
+        uses: native-shell/setup-nsh@v1
+        with:
+          version: ${{ env.NSH_VERSION }}
+
+      - name: Seed .nsh Rust workspace Cargo.lock (Windows)
+        if: github.event_name == 'workflow_dispatch' && inputs.run_windows_nsh_tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path .nsh/rust, .nsh/rust-describe | Out-Null
+          if (-not (Test-Path .nsh/rust/Cargo.lock)) { Copy-Item ext/beatrice-native/Cargo.lock .nsh/rust/Cargo.lock }
+          if (-not (Test-Path .nsh/rust-describe/Cargo.lock)) { Copy-Item ext/beatrice-native/Cargo.lock .nsh/rust-describe/Cargo.lock }
+
+      - name: Full Windows NSH test suite & JUnit/effect-warning gate
+        if: github.event_name == 'workflow_dispatch' && inputs.run_windows_nsh_tests
+        shell: pwsh
+        run: |
+          nsh check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $prevPref = $ErrorActionPreference
+          $ErrorActionPreference = 'Continue'
+          nsh test -j 4 --junit .nsh/test-results-windows.xml 2>&1 | Tee-Object -FilePath .nsh/test-output-windows.log
+          $testExit = $LASTEXITCODE
+          $ErrorActionPreference = $prevPref
+          node scripts/check-nsh-test-junit.mjs --junit .nsh/test-results-windows.xml --platform windows --log .nsh/test-output-windows.log --max-effect-warnings 0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($testExit -ne 0) { exit $testExit }

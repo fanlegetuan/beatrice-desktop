@@ -1,0 +1,42 @@
+[package]
+name = "beatrice-native"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+nsh-core = "0.11.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false }
+chrono-tz = "0.10"
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "webp"] }
+base64 = "0.23"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+mermaid-rs-renderer = { version = "0.3.1", default-features = false }
+encoding_rs = "0.8"
+globset = "0.4"
+ignore = "0.4"
+iana-time-zone = "0.1"
+regex = "1"
+# The syntaxes NSH's own editor reads code with: the versions `nsh-base` asks for.
+syntect = { version = "5.3.0", default-features = false, features = ["dump-load", "parsing", "regex-fancy"] }
+two-face = { version = "0.4.5", default-features = false, features = ["syntect-fancy"] }
+# The formulas NSH shows: the versions `nsh-base` asks for.
+ratex-font = "0.1.15"
+ratex-layout = "0.1.15"
+ratex-parser = "0.1.15"
+ratex-types = "0.1.15"
+ttf-parser = "0.25"
+zstd = { version = "0.14", default-features = false }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.dev.package."*"]
+debug = 0
+

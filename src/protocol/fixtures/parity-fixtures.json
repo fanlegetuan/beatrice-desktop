@@ -1,0 +1,316 @@
+{
+  "version": "3.0.0",
+  "fixedIso": "2026-12-14T03:26:00.000Z",
+  "fixedTs": 1797218760000,
+  "login": {
+    "controlPlaneUrl": "http://127.0.0.1:8000"
+  },
+  "user": {
+    "id": "usr-demo-1",
+    "username": "allen",
+    "displayName": "Allen (Local Demo)",
+    "email": "allen@beatrice.local"
+  },
+  "space": {
+    "id": "space-demo-1",
+    "name": "Beatrice Core",
+    "slug": "beatrice-core",
+    "prefix": "BEA",
+    "role": "owner"
+  },
+  "workspace": {
+    "id": "ws-beatrice",
+    "name": "beatrice-client-nsh",
+    "rootUri": "awb://beatrice-client-nsh",
+    "localPath": "D:/repos/beatrice-client-nsh"
+  },
+  "sessions": [
+    {
+      "id": "sess-demo-1",
+      "title": "NSH 架构与流式渲染验证",
+      "engine": "claude-code",
+      "model": "claude-sonnet-4-6",
+      "permissionMode": "default",
+      "pinned": false,
+      "updatedOffsetMs": 0
+    },
+    {
+      "id": "sess-demo-long",
+      "title": "长对话与多工具工作流验证",
+      "engine": "claude-code",
+      "model": "claude-sonnet-4-6",
+      "permissionMode": "default",
+      "pinned": false,
+      "updatedOffsetMs": -1800000
+    },
+    {
+      "id": "sess-demo-plan",
+      "title": "计划审查与待办清单场景",
+      "engine": "claude-code",
+      "model": "claude-opus-4-6",
+      "permissionMode": "plan",
+      "pinned": false,
+      "updatedOffsetMs": -3600000
+    },
+    {
+      "id": "sess-demo-error",
+      "title": "错误卡片与失败重试场景",
+      "engine": "claude-code",
+      "model": "claude-sonnet-4-6",
+      "permissionMode": "default",
+      "pinned": false,
+      "updatedOffsetMs": -5400000
+    }
+  ],
+  "messagesBySession": {
+    "sess-demo-1": [
+      {
+        "id": "m1",
+        "role": "user",
+        "content": "请帮我核对 Electron 与 NSH 两端在字体、布局、间距与色彩上的核心差异，并给出优先修复项。",
+        "createdOffsetMs": -60000
+      },
+      {
+        "id": "m2",
+        "role": "assistant",
+        "content": "已完成双端渲染链路核对，核心差异集中在以下三项：\n\n1. **字体栈**：Electron 打包了 `Inter Variable`、`HarmonyOS Sans SC` 与 `JetBrains Mono Variable`，已同步打包全部四字重。\n2. **布局默认值**：Taffy 默认 `flexShrink: 0` 与 `minWidth: 0`，需按组件语义精准映射。\n3. **色彩令牌**：CINDY Light `#F2F2ED` 与 CINDY Dark 侧栏 `#080808` 已对齐。\n\n```ts\nexport const FONT_UI = \"'Inter Variable', 'HarmonyOS Sans SC', sans-serif\";\n```",
+        "createdOffsetMs": -30000
+      }
+    ],
+    "sess-demo-long": [
+      {
+        "id": "ml-u1",
+        "role": "user",
+        "content": "请输出第三轮视觉等价迁移核查清单，包含 Markdown 标题、表格、代码块与 Diff 片段。",
+        "createdOffsetMs": -240000
+      },
+      {
+        "id": "ml-a1",
+        "role": "assistant",
+        "content": "## 第三轮视觉等价迁移核查清单\n\n以下为跨渲染引擎关键子系统的对齐进度：\n\n| 维度 | Electron (Chromium) | NSH (Direct2D / DirectWrite) | 验收目标 |\n|---|---|---|---|\n| 中文字体 | HarmonyOS Sans SC | HarmonyOS Sans SC (400/500/600/700) | 字形一致 |\n| 暗色侧栏 | `rgba(5,5,5,0.85)` -> `#080808` | `surface-translucent-sidebar` | RGB 0 差 |\n| 壁纸资源 | 24 项内置 + 自定义 | 24 项内置 + 自定义 | 100% 补齐 |\n\n### 核心配置变更\n\n```diff\n- \"surface-translucent-sidebar\": \"#181818\"\n+ \"surface-translucent-sidebar\": \"#050505d9\"\n```\n\n### 字体回退校验\n\n```rust\npub fn resolve_cjk_fallback(weight: u16) -> &'static str {\n    match weight { 500 => \"Medium\", 600 => \"SemiBold\", 700 => \"Bold\", _ => \"Regular\" }\n}\n```",
+        "createdOffsetMs": -180000
+      },
+      {
+        "id": "ml-u2",
+        "role": "user",
+        "content": "确认一下 1099px / 1100px / 1101px 响应式断点切换表现。",
+        "createdOffsetMs": -90000
+      },
+      {
+        "id": "ml-a2",
+        "role": "assistant",
+        "content": "已在 `QuickChatBar` 断点处锁定 `< 1100px` 显示浮动入口、`\u2265 1100px` 展开底部 29px 完整状态条，两侧边距与圆角与 Electron 完全一致。",
+        "createdOffsetMs": -30000
+      }
+    ],
+    "sess-demo-plan": [
+      {
+        "id": "mp-u1",
+        "role": "user",
+        "content": "请先生成第三轮视觉精修计划，经我确认后再执行修改。",
+        "createdOffsetMs": -120000
+      },
+      {
+        "id": "mp-a1",
+        "role": "assistant",
+        "content": "## 第三轮视觉精修执行计划\n\n- [x] P0：建立双端 100% 一致的 Visual Parity Fixtures（Empty + Populated）\n- [x] P1：合并打包 HarmonyOS Sans SC 400/500/600/700 完整字重并验证 DirectWrite 命中\n- [x] P2：补齐全部 24 项内置壁纸缩略图与原图并生成资产审计清单\n- [ ] P3：完成标题栏 96px vs 138px 原生窗口能力取舍与双区域差异统计\n- [ ] P4：完成暗色侧栏与核心页面逐个清零至 S/A/B 级",
+        "createdOffsetMs": -60000
+      }
+    ],
+    "sess-demo-error": [
+      {
+        "id": "me-u1",
+        "role": "user",
+        "content": "运行远端节点全量编译并上传构建日志。",
+        "createdOffsetMs": -90000
+      },
+      {
+        "id": "me-a1",
+        "role": "assistant",
+        "content": "连接执行节点 `wss://node-demo.beatrice.local/cc-mgr` 时发生瞬时超时（`ERR_NODE_TIMEOUT`），请检查网络状态后点击重试。",
+        "createdOffsetMs": -30000,
+        "errorMessage": "连接执行节点超时（ERR_NODE_TIMEOUT）：请检查远端节点状态后重试。"
+      }
+    ],
+    "sess-demo-2": []
+  },
+  "automations": [
+    {
+      "id": "auto-1",
+      "name": "每日视觉回归巡检",
+      "cron": "0 9 * * 1-5",
+      "prompt": "运行双端像素对比并汇总超出 S/A 阈值的页面。",
+      "enabled": true,
+      "engine": "claude-code"
+    },
+    {
+      "id": "auto-2",
+      "name": "每周类型与依赖基线核查",
+      "cron": "0 10 * * 1",
+      "prompt": "执行 nsh check、cargo test 与 parity-audit 严格校验。",
+      "enabled": true,
+      "engine": "claude-code"
+    }
+  ],
+  "plugins": [
+    {
+      "name": "git-workflow",
+      "description": "自动化分支检查、Diff 审阅与提交前质量门禁。",
+      "version": "1.2.0",
+      "enabled": true
+    },
+    {
+      "name": "code-review-kit",
+      "description": "多维度静态代码审查与视觉回归门禁辅助工具。",
+      "version": "0.9.4",
+      "enabled": true
+    }
+  ],
+  "teamStatuses": [
+    { "id": "st-todo", "key": "todo", "name": "待处理", "description": "", "category": "unstarted", "color": "#9ca3af", "icon": "circle", "is_system": true, "position": 0, "archived_at": null },
+    { "id": "st-in-progress", "key": "in_progress", "name": "进行中", "description": "", "category": "started", "color": "#f59e0b", "icon": "circle-dot", "is_system": true, "position": 1, "archived_at": null },
+    { "id": "st-in-review", "key": "in_review", "name": "待审核", "description": "", "category": "started", "color": "#3b82f6", "icon": "eye", "is_system": true, "position": 2, "archived_at": null },
+    { "id": "st-done", "key": "done", "name": "已完成", "description": "", "category": "done", "color": "#10b981", "icon": "circle-check", "is_system": true, "position": 3, "archived_at": null }
+  ],
+  "teamEmployees": [
+    { "id": "emp-1", "name": "Amadeus", "role": "Architect", "engine": "claude", "model": "claude-opus-4-6", "status": "idle", "runCount": 34 },
+    { "id": "emp-2", "name": "Codex Worker", "role": "UI Engineer", "engine": "codex", "model": "gpt-5.4", "status": "idle", "runCount": 22 }
+  ],
+  "teamProjects": [
+    {
+      "id": "proj-1",
+      "title": "NSH Client Migration",
+      "description": "Electron to Native Shell 1:1 视觉与业务等价迁移",
+      "icon": "folder-kanban",
+      "status": "in_progress",
+      "priority": "high",
+      "lead_type": "member",
+      "lead_id": "usr-demo-1",
+      "issue_count": 3,
+      "done_count": 1,
+      "cancelled_count": 0,
+      "resource_count": 1
+    }
+  ],
+  "teamGoals": [
+    {
+      "id": "goal-1",
+      "title": "完成 Beatrice Electron → Native Shell 视觉等价迁移",
+      "description": "双端并排肉眼无差异，全页面通过 S/A/B 级验收",
+      "status": "running",
+      "owner_type": "employee",
+      "owner_id": "emp-1",
+      "due_date": "2026-12-31",
+      "total_issues": 5,
+      "done_issues": 3,
+      "progress": 60
+    }
+  ],
+  "teamIssues": [
+    {
+      "id": "iss-1",
+      "number": 101,
+      "identifier": "BEA-101",
+      "title": "完成 Windows DirectWrite 字体与字距 1:1 对齐",
+      "description": "将 Inter Variable、HarmonyOS Sans SC 与 JetBrains Mono 统一打包并完成字形实测。",
+      "status": "in_progress",
+      "status_category": "started",
+      "status_name": "进行中",
+      "priority": "high",
+      "assignee_type": "employee",
+      "assignee_id": "emp-1",
+      "project_id": "proj-1",
+      "goal_id": "goal-1"
+    },
+    {
+      "id": "iss-2",
+      "number": 102,
+      "identifier": "BEA-102",
+      "title": "补齐全部 24 项内置壁纸缩略图与原图资源",
+      "description": "对齐 WallpaperSection 8 列网格顺序与持久化。",
+      "status": "in_review",
+      "status_category": "started",
+      "status_name": "待审核",
+      "priority": "medium",
+      "assignee_type": "employee",
+      "assignee_id": "emp-2",
+      "project_id": "proj-1",
+      "goal_id": "goal-1"
+    },
+    {
+      "id": "iss-3",
+      "number": 103,
+      "identifier": "BEA-103",
+      "title": "修复 CINDY Dark 侧栏半透底色与暗色 Alpha 合成",
+      "description": "将 surface-translucent-sidebar 对齐至 rgba(5, 5, 5, 0.85)。",
+      "status": "todo",
+      "status_category": "unstarted",
+      "status_name": "待处理",
+      "priority": "high",
+      "assignee_type": "member",
+      "assignee_id": "usr-demo-1",
+      "project_id": "proj-1",
+      "goal_id": "goal-1"
+    }
+  ],
+  "teamInbox": [
+    {
+      "id": "inb-1",
+      "issue_id": "iss-1",
+      "issue_identifier": "BEA-101",
+      "issue_title": "完成 Windows DirectWrite 字体与字距 1:1 对齐",
+      "issue_status": "in_progress",
+      "kind": "mention",
+      "unread": true,
+      "body": "HarmonyOS Sans SC 400/500/600/700 合并字体已生成并通过校验。"
+    }
+  ],
+  "teamUsagePopulated": {
+    "daily": [
+      { "date": "2026-12-12", "cost_usd": 1.45, "input_tokens": 78000, "output_tokens": 18200, "cache_read_tokens": 0, "cache_creation_tokens": 0, "total_seconds": 1320, "duration_count": 14, "run_count": 14, "failed_count": 1, "cancelled_count": 0, "issue_count": 6 },
+      { "date": "2026-12-13", "cost_usd": 2.18, "input_tokens": 115000, "output_tokens": 26400, "cache_read_tokens": 0, "cache_creation_tokens": 0, "total_seconds": 1860, "duration_count": 19, "run_count": 19, "failed_count": 1, "cancelled_count": 0, "issue_count": 7 },
+      { "date": "2026-12-14", "cost_usd": 2.58, "input_tokens": 140000, "output_tokens": 31800, "cache_read_tokens": 0, "cache_creation_tokens": 0, "total_seconds": 2040, "duration_count": 23, "run_count": 23, "failed_count": 1, "cancelled_count": 0, "issue_count": 8 }
+    ],
+    "by_employee": [
+      { "employee_id": "emp-1", "name": "Amadeus", "avatar": "", "archived": false, "cost_usd": 3.85, "input_tokens": 210000, "output_tokens": 48200, "cache_read_tokens": 0, "cache_creation_tokens": 0, "total_seconds": 3120, "duration_count": 34, "run_count": 34, "failed_count": 2, "cancelled_count": 0, "issue_count": 13 },
+      { "employee_id": "emp-2", "name": "Codex Worker", "avatar": "", "archived": false, "cost_usd": 2.36, "input_tokens": 123000, "output_tokens": 28200, "cache_read_tokens": 0, "cache_creation_tokens": 0, "total_seconds": 2100, "duration_count": 22, "run_count": 22, "failed_count": 1, "cancelled_count": 0, "issue_count": 8 }
+    ],
+    "by_squad": [],
+    "failures_daily": [
+      { "date": "2026-12-12", "status": "failed", "failure_reason": "agent_error.timeout", "run_count": 1 },
+      { "date": "2026-12-13", "status": "failed", "failure_reason": "agent_error.timeout", "run_count": 1 },
+      { "date": "2026-12-14", "status": "failed", "failure_reason": "agent_error.rate_limit", "run_count": 1 }
+    ],
+    "failures_by_employee": [
+      { "employee_id": "emp-1", "name": "Amadeus", "status": "failed", "failure_reason": "agent_error.timeout", "run_count": 2 },
+      { "employee_id": "emp-2", "name": "Codex Worker", "status": "failed", "failure_reason": "agent_error.rate_limit", "run_count": 1 }
+    ],
+    "failed_runs": { "runs": [], "hidden": [] }
+  },
+  "typographySamples": [
+    { "id": "heading-zh", "size": 24, "weight": "600", "mono": false, "text": "应用设置 · 视觉等价迁移验收" },
+    { "id": "heading-en", "size": 20, "weight": "600", "mono": false, "text": "Beatrice Native Shell Typography Audit" },
+    { "id": "mix-18-500", "size": 18, "weight": "500", "mono": false, "text": "18px 500 副标题：DirectWrite 与 Skia 字体度量对照样本" },
+    { "id": "mix-16-400", "size": 16, "weight": "400", "mono": false, "text": "16px 400 正文：已完成 Electron 与 NSH 在 150% DPI 下的字形核对（2026-12-14）。" },
+    { "id": "mix-15-400", "size": 15, "weight": "400", "mono": false, "text": "15px 400 对话正文：HarmonyOS Sans SC 与 Inter Variable 混排对齐校验。" },
+    { "id": "mix-14-400", "size": 14, "weight": "400", "mono": false, "text": "14px 400 中英混排：《视觉规范》、标点“测试”与 0123456789 金额 $6.21（+12.5%）。" },
+    { "id": "mix-14-500", "size": 14, "weight": "500", "mono": false, "text": "14px 500 Medium：外观设置 · 主题切换 · 本地主题 · 恢复默认布局" },
+    { "id": "mix-14-600", "size": 14, "weight": "600", "mono": false, "text": "14px 600 SemiBold：全部任务 · 收件箱 · 我的任务 · 数字员工 · 用量" },
+    { "id": "mix-14-700", "size": 14, "weight": "700", "mono": false, "text": "14px 700 Bold：欢迎使用 Beatrice — 跨渲染引擎 1:1 像素对齐" },
+    { "id": "body-13-400", "size": 13, "weight": "400", "mono": false, "text": "13px 400 侧栏标签：NSH 架构与流式渲染验证 · 长对话与多工具工作流验证" },
+    { "id": "meta-12-400", "size": 12, "weight": "400", "mono": false, "text": "12px 400 辅助文字：PNG、JPEG、WebP 图片最大 20 MB，MP4 视频最大 100 MB。" },
+    { "id": "truncate-14", "size": 14, "weight": "400", "mono": false, "truncate": true, "text": "超长文本截断测试：这是一段用于验证 DirectWrite 与 Chromium 省略号截断位置是否一致的中文与 English 混合长文本样本 1234567890。" },
+    { "id": "wrap-14", "size": 14, "weight": "400", "mono": false, "wrap": true, "text": "多行换行测试：当容器宽度固定为 320px 时，验证中英文混排、全角标点《》、“”、数字 1099/1100/1101 的自动折行断点是否完全一致。" },
+    { "id": "code-13-400", "size": 13, "weight": "400", "mono": true, "text": "const FONT_UI = \"'Inter Variable', 'HarmonyOS Sans SC'\"; // 等宽代码 0O1lI" }
+  ],
+  "markdownAudit": {
+    "textSessionId": "sess-md-text",
+    "textTitle": "Markdown 文本排版验收",
+    "textPrompt": "请渲染完整 Markdown 文本排版样本（H1-H6、段落、行内格式、引用、列表、任务列表、分割线与链接）。",
+    "textContent": "# 一级标题 H1 · Markdown 原生排版\n\n## 二级标题 H2 · Typography\n\n### 三级标题 H3 · 段落与混排\n\n#### 四级标题 H4 · 五级与六级\n\n##### 五级标题 H5\n\n###### 六级标题 H6\n\n普通段落与中英文混排：支持 **粗体 Bold**、*斜体 Italic*、行内代码 `computeChatColumnPadding(700)` 以及链接 [Beatrice NSH Docs](https://nsh.dev/docs/)。\n\n这是一段跨越多行的中文与 English 混合正文段落，用于验证 Electron (Chromium) 与 Native Shell (DirectWrite) 在相同容器宽度下的段落间距、行高节奏、标点挤压与自动折行位置是否保持一致。\n\n> 引用区块（Blockquote）：Electron 是唯一视觉真相来源，所有排版参数均需实测验证。\n\n1. 有序列表第一项：测量容器几何\n2. 有序列表第二项：对比行高与基线\n\n- 无序列表第一项：普通条目\n  - 嵌套子列表条目 A\n  - 嵌套子列表条目 B\n- [x] 任务列表：已完成项\n- [ ] 任务列表：待验证项\n\n---",
+    "blocksSessionId": "sess-md-blocks",
+    "blocksTitle": "Markdown 富媒体与代码块验收",
+    "blocksPrompt": "请渲染代码块、表格、内嵌图片、Diff 与 Mermaid 图表样本。",
+    "blocksContent": "### 语法高亮代码块\n\n```ts\nexport function isRailCompact(width: number): boolean {\n  const THRESHOLD = 700;\n  return width > 0 && width < THRESHOLD;\n}\n```\n\n### GFM 数据表格\n\n| 构造类型 | 基准引擎 | 目标引擎 | 状态 |\n|---|---|---|---|\n| Code Block | Chromium | NSH TextView | 对齐 |\n| Diff Block | MarkdownDiffBlock | MarkdownDiffBlock | 对齐 |\n\n### 内嵌图片与 Diff\n\n![Color Swatch](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAAkCAYAAABCKP5eAAAAgklEQVR42u3bMQGAIBRFUUJYgRRWcbMJKz3MQCd2Vq3x+Z7hFnhnfqXe81XeihF+AnyMJ2RnW6HrV8wAAwYMGDBgwIABAwYMGDBgwIABAwYMGDBgwIABAwYMGDBgwIABAwYMGDBgwIABAwYMGDBgwIABAwYMGDBgwIAB5waWh7827AO9mHkV/x0qCQAAAABJRU5ErkJggg==)\n\n```diff\n- const padding = 24;\n+ const padding = width < 700 ? 16 : 24;\n```\n\n```mermaid\ngraph LR\n  A[Electron] --> B[NSH]\n```"
+  }
+}
