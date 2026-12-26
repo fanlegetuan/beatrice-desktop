@@ -1135,7 +1135,6 @@ export const ZH_TW_TRANSLATIONS: Record<string, string> = {
   "settings.appearance.font.presetsCode.default": "Codex 風格（預設）",
   "settings.appearance.font.presetsTerminal.default": "等寬字型（預設）",
   "settings.appearance.font.presetsUi.default": "Inter（預設）",
-  "settings.appearance.font.presetsUi.harmonyOS": "鴻蒙字型（舊版預設）",
   "settings.appearance.font.previewSamples.terminal": "$ echo \"終端字型預覽\"\n終端字型預覽\n0123456789 0O 1lI",
   "settings.appearance.font.previewSamples.ui": "中文字型預覽，清晰銳利 ABC xyz · a/b/c/d · a,b · 0123456789 !?@&",
   "settings.appearance.font.reset": "恢復預設",

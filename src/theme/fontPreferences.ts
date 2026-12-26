@@ -39,11 +39,6 @@ export const UI_FONT_PRESETS: readonly FontPreset[] = [
     labelKey: "settings.appearance.font.presetsUi.codexStyle",
     family: '-apple-system, BlinkMacSystemFont, "Segoe UI"',
   },
-  {
-    id: "harmonyOS",
-    labelKey: "settings.appearance.font.presetsUi.harmonyOS",
-    family: '"HarmonyOS Sans SC"',
-  },
 ];
 
 export const CODE_FONT_PRESETS: readonly FontPreset[] = [

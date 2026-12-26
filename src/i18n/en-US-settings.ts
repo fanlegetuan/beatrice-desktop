@@ -103,7 +103,6 @@ export const EN_US_SETTINGS_TRANSLATIONS: Record<string, string> = {
   "settings.appearance.font.terminalSize.aria": "Adjust terminal font size",
   "settings.appearance.font.presetsUi.default": "Inter (Default)",
   "settings.appearance.font.presetsUi.codexStyle": "Codex style",
-  "settings.appearance.font.presetsUi.harmonyOS": "HarmonyOS Sans (legacy default)",
   "settings.appearance.font.presetsCode.default": "Codex style (Default)",
   "settings.appearance.font.presetsCode.jetbrainsMono": "JetBrains Mono",
   "settings.appearance.font.presetsTerminal.default": "Monospace (Default)",

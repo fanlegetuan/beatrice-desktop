@@ -130,7 +130,7 @@ test("M5 Batch 2 pure model: unquoteFontFamily, size clamps, preview builder, an
 
   const uiOpts = UI_FONT_PRESETS.map((p) => ({ family: p.family, label: p.id }));
   expect(resolveSelectedFontLabel("", uiOpts, "Default")).toBe("default");
-  expect(resolveSelectedFontLabel('"HarmonyOS Sans SC"', uiOpts, "Default")).toBe("harmonyOS");
+  expect(resolveSelectedFontLabel('-apple-system, BlinkMacSystemFont, "Segoe UI"', uiOpts, "Default")).toBe("codexStyle");
   expect(resolveSelectedFontLabel('"Custom Sans"', uiOpts, "Default")).toBe("Custom Sans");
   expect(resolveSelectedFontLabel("", [], "Default")).toBe("Default");
   expect(CODE_FONT_PRESETS.length).toBe(2);
@@ -473,9 +473,9 @@ test("M5 Batch 2 UI harness: FontFamilyPicker presets/custom/reset, font size in
 
   // 1) FontFamilyPicker: select preset, apply quoted custom value (unquoted on trigger), then reset
   await app.press("id:settings-font-ui-family-trigger");
-  await app.waitFor("id:settings-font-ui-family-preset-harmonyOS");
-  await app.press("id:settings-font-ui-family-preset-harmonyOS");
-  expect(app.texts().join("\n")).toContain("鸿蒙字体");
+  await app.waitFor("id:settings-font-ui-family-preset-codexStyle");
+  await app.press("id:settings-font-ui-family-preset-codexStyle");
+  expect(app.texts().join("\n")).toContain("Codex 风格");
 
   await app.press("id:settings-font-ui-family-trigger");
   await app.waitFor("id:settings-font-ui-family-custom-input");

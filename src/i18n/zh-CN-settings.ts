@@ -103,7 +103,6 @@ export const ZH_CN_SETTINGS_TRANSLATIONS: Record<string, string> = {
   "settings.appearance.font.terminalSize.aria": "调整终端字号",
   "settings.appearance.font.presetsUi.default": "Inter（默认）",
   "settings.appearance.font.presetsUi.codexStyle": "Codex 风格",
-  "settings.appearance.font.presetsUi.harmonyOS": "鸿蒙字体（旧版默认）",
   "settings.appearance.font.presetsCode.default": "Codex 风格（默认）",
   "settings.appearance.font.presetsCode.jetbrainsMono": "JetBrains Mono",
   "settings.appearance.font.presetsTerminal.default": "等宽字体（默认）",
