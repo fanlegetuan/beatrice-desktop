@@ -19,7 +19,7 @@ env:
 
 jobs:
   build-windows:
-    name: Package Windows Release (NSH ${{ env.NSH_VERSION }})
+    name: Package Windows Release
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
