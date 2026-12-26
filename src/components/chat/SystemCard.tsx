@@ -14,6 +14,7 @@ import { Scroll, Text, View, signal, type JSX } from "nsh";
 import { Button } from "nsh/base";
 import { tr, trVars } from "../../i18n";
 import { compositeHexOver, withHexAlpha } from "../../theme/elevation";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
 import { FONT, FONT_CODE, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
 import { activeTheme, themeColor } from "../../theme/themeStore";
 import { Icon, type IconName } from "../Icon";
@@ -590,7 +591,7 @@ function AgentSwitchCard(props: { data?: Record<string, unknown>; testID?: strin
             )}
           </Text>
           <Scroll style={{ maxHeight: 256 }}>
-            <Text style={{ fontFamily: FONT_CODE, fontSize: FONT.xs, lineHeight: 19, color: ct.labelColor() }}>
+            <Text style={{ fontFamily: resolvedCodeFontFamily(), fontSize: FONT.xs, lineHeight: 19, color: ct.labelColor() }}>
               {handoff()}
             </Text>
           </Scroll>
@@ -628,7 +629,7 @@ function CmdCard(props: { data?: Record<string, unknown>; testID?: string }) {
           paddingVertical: SPACE["2.5"],
         }}
       >
-        <Text style={{ fontFamily: FONT_CODE, fontSize: FONT.xs, lineHeight: 19, color: ct.cardText() }}>
+        <Text style={{ fontFamily: resolvedCodeFontFamily(), fontSize: FONT.xs, lineHeight: 19, color: ct.cardText() }}>
           {text}
         </Text>
       </Scroll>
@@ -672,7 +673,7 @@ function CmdCard(props: { data?: Record<string, unknown>; testID?: string }) {
             paddingVertical: SPACE["2"],
           }}
         >
-          <Text style={{ fontFamily: FONT_CODE, fontSize: FONT["13"], color: ct.cardText() }}>
+          <Text style={{ fontFamily: resolvedCodeFontFamily(), fontSize: FONT["13"], color: ct.cardText() }}>
             {cmdLine() || "<empty>"}
           </Text>
         </View>

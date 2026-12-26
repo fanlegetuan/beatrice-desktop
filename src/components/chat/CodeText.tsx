@@ -4,7 +4,7 @@
  * [POS]:    `src/components/chat/`, for `MarkdownCodeBlock.tsx` and the previews of files.
  */
 import { Text, computed, effect, signal, type JSX } from "nsh";
-import { FONT_CODE } from "../../theme/scale";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
 import { activeTheme } from "../../theme/themeStore";
 import { GITHUB_DARK_SYNTAX, GITHUB_LIGHT_SYNTAX, askCodeKinds, knownCodeKinds, paintCode, type CodeKinds } from "./codeHighlightTokens";
 import { wrapHighlightedSpansBreakAll } from "./markdownCodeBlockModel";
@@ -45,7 +45,7 @@ export function CodeText(props: {
       testID={props.testID}
       accessibilityLabel={props.code}
       accessibilityDescription={props.accessibilityDescription}
-      style={{ fontFamily: FONT_CODE, fontSize: props.fontSize, lineHeight: props.lineHeight, color: color() }}
+      style={{ fontFamily: resolvedCodeFontFamily(), fontSize: props.fontSize, lineHeight: props.lineHeight, color: color() }}
     >
       <Each of={spans()} key={(_span, at) => String(at)}>
         {(span) => (

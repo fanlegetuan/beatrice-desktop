@@ -8,14 +8,14 @@
     "totalEagerJsBytes": 2991846,
     "totalEagerNshcBytes": 3821190,
     "deferredChunkCount": 86,
-    "assetCount": 113
+    "assetCount": 109
   },
   "maxEntryJsBytes": 680924,
   "maxEntryNshcBytes": 1071092,
   "maxTotalEagerJsBytes": 3081602,
   "maxTotalEagerNshcBytes": 3935826,
   "minDeferredChunks": 84,
-  "maxAssetCount": 113,
+  "maxAssetCount": 109,
   "mustStayDeferredPrefixes": [
     "TeamWorkspace",
     "SettingsView",

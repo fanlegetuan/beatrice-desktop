@@ -9,7 +9,8 @@ import { tr } from "../../../i18n";
 import { reportSilentError } from "../../../state/diagnosticsStore";
 import { saveShownFile } from "../../../state/employeePageStore";
 import type { TreeFolder } from "../../../state/filesTreeStore";
-import { FONT, FONT_CODE, SPACE } from "../../../theme/scale";
+import { resolvedCodeFontFamily } from "../../../theme/fontPreferences";
+import { FONT, SPACE } from "../../../theme/scale";
 import { handleChatDeepLinkPress } from "../../../components/chat/InlineLinkChips";
 import { DirectoryContents } from "../../right-sidebar/files/DirectoryContents";
 import { FileTreePane } from "../../right-sidebar/files/FileTreePane";
@@ -162,7 +163,7 @@ export function WorkspaceFiles(props: {
                 style={{ minHeight: 36, flexShrink: 0, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: SPACE["1.5"], paddingHorizontal: SPACE["2"], paddingVertical: SPACE["1"], borderBottomWidth: 1, borderColor: paint.border() }}
               >
                 <RoundIconButton testID="team-emp-ws-back-btn" icon="arrow-left" size={24} label={files.dir() || "/"} onPress={() => void files.showDir(files.dir())} />
-                <Text style={{ flex: 1, minWidth: 60, fontFamily: FONT_CODE, fontSize: FONT.xs, color: paint.secondary(), numberOfLines: 1, textOverflow: "ellipsis" }}>{path()}</Text>
+                <Text style={{ flex: 1, minWidth: 60, fontFamily: resolvedCodeFontFamily(), fontSize: FONT.xs, color: paint.secondary(), numberOfLines: 1, textOverflow: "ellipsis" }}>{path()}</Text>
                 <If when={files.dirty() && editable()}>
                   <PillButton testID="team-emp-ws-save-btn" size="sm" tone="primary" label={tr("common.save")} loading={files.editor().saving} disabled={files.editor().saveDisabled} onPress={save} />
                 </If>

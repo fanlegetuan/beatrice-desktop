@@ -11,7 +11,8 @@ import { useCopied } from "../../components/chat/BlockTools";
 import { beatriceTooltip, showToast } from "../../components/ui";
 import { tr } from "../../i18n";
 import { reportSilentError } from "../../state/diagnosticsStore";
-import { FONT, FONT_CODE, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
+import { FONT, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
 import { activeTheme, themeColor } from "../../theme/themeStore";
 import { TeamDialogShell } from "./TeamDialogShell";
 import { HTML_MAX_HEIGHT, HTML_MIN_HEIGHT, htmlPage, pageHeight } from "./htmlBlockModel";
@@ -134,7 +135,7 @@ export function HtmlBlock(props: { html: string; title: string | null }): JSX.El
       <If when={source()}>
         <Scroll style={{ maxHeight: HTML_MAX_HEIGHT, backgroundColor: fill() }}>
           <View selectable style={{ padding: SPACE["3"] }}>
-            <Text style={{ fontFamily: FONT_CODE, fontSize: FONT.sm, lineHeight: 21, color: themeColor("msg-assistant-text", t().textPrimary) }}>{props.html}</Text>
+            <Text style={{ fontFamily: resolvedCodeFontFamily(), fontSize: FONT.sm, lineHeight: 21, color: themeColor("msg-assistant-text", t().textPrimary) }}>{props.html}</Text>
           </View>
         </Scroll>
       </If>

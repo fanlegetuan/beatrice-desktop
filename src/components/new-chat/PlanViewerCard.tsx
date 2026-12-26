@@ -17,6 +17,7 @@ import { effect, Scroll, signal, Text, View, type ScrollRef } from "nsh";
 import { Button, Editor } from "nsh/base";
 import { tr, trVars } from "../../i18n";
 import type { PlanViewerState } from "../../state/soloInteractionStore";
+import { codeFontSize, resolvedCodeFontFamily } from "../../theme/fontPreferences";
 import { FONT, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
 import { activeTheme, themeColor } from "../../theme/themeStore";
 import { MarkdownRenderer } from "../chat/MarkdownRenderer";
@@ -372,7 +373,8 @@ export function PlanViewerCard(props: PlanViewerCardProps) {
                     folding={false}
                     activeLine={false}
                     indentGuides={false}
-                    fontSize={FONT["13"]}
+                    fontFamily={resolvedCodeFontFamily()}
+                    fontSize={Math.max(10, codeFontSize() - 1)}
                     lineHeight={22}
                     accessibilityLabel={tr("newChat.planReview.toolbar.edit")}
                     onChange={({ value }) => {

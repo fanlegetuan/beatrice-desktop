@@ -9,7 +9,6 @@ import {
   type BeatriceColorKey,
   type BeatriceThemeDefinition,
 } from "./coreThemes";
-import { FONT_CODE, FONT_UI } from "./scale";
 import { reportSilentError } from "../utils/diagnostics";
 import {
   DEFAULT_FAMILY,
@@ -24,13 +23,13 @@ import {
   type ThemeFamily,
   type ThemeMode,
 } from "./themeFamilies";
-import { buildPreviewFontFamily, codeFontFamily, uiFontFamily } from "./fontPreferences";
+import { resolvedCodeFontFamily, resolvedUiFontFamily } from "./fontPreferences";
 
 /** Generated nsh theme + upstream UI/code font stacks (`--app-font-ui-default` / `--app-font-code-default`). */
 function toNshTheme(def: BeatriceThemeDefinition) {
   const base = toNshThemeBase(def);
-  const resolvedUi = buildPreviewFontFamily(uiFontFamily(), FONT_UI);
-  const resolvedCode = buildPreviewFontFamily(codeFontFamily(), FONT_CODE);
+  const resolvedUi = resolvedUiFontFamily();
+  const resolvedCode = resolvedCodeFontFamily();
   return {
     cssVars: {
       ...base.cssVars,

@@ -5,7 +5,8 @@
  */
 import { Text, View, type JSX } from "nsh";
 import { tr } from "../../i18n";
-import { BUNDLED_JETBRAINS_MONO_FAMILY, FONT, RADIUS, SPACE } from "../../theme/scale";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
+import { FONT, RADIUS, SPACE } from "../../theme/scale";
 import { activeTheme, themeColor } from "../../theme/themeStore";
 import { computeSkillLineDiff } from "../../state/models/skillTreeModel";
 
@@ -36,7 +37,7 @@ export function SkillFileDiff(props: { file: SkillFileVersions }): JSX.Element {
           backgroundColor: themeColor("surface-elevated", tokens().surfaceElevated),
         }}
       >
-        <Text style={{ flex: 1, minWidth: 0, fontFamily: BUNDLED_JETBRAINS_MONO_FAMILY, fontSize: FONT.xs, color: themeColor("text-primary", tokens().textPrimary) }}>{props.file.path}</Text>
+        <Text style={{ flex: 1, minWidth: 0, fontFamily: resolvedCodeFontFamily(), fontSize: FONT.xs, color: themeColor("text-primary", tokens().textPrimary) }}>{props.file.path}</Text>
         <Text style={{ fontSize: FONT["11"], color: themeColor("text-tertiary", tokens().textTertiary) }}>{label()}</Text>
       </View>
       <View style={{ padding: SPACE["2"], gap: 1 }}>
@@ -52,7 +53,7 @@ export function SkillFileDiff(props: { file: SkillFileVersions }): JSX.Element {
           >
             <Text
               style={{
-                fontFamily: BUNDLED_JETBRAINS_MONO_FAMILY,
+                fontFamily: resolvedCodeFontFamily(),
                 fontSize: FONT["11"],
                 color:
                   line.kind === "add" ? themeColor("diff-add-fg", "#16a34a") : line.kind === "del" ? themeColor("diff-del-fg", tokens().destructive) : themeColor("text-secondary", tokens().textSecondary),

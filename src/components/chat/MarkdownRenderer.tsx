@@ -45,6 +45,7 @@ import { Icon } from "../Icon";
 import { computeChatTypographyScale } from "../../state/models/chatLayoutModel";
 import { reportSilentError } from "../../state/diagnosticsStore";
 import { streamFadeEnabled } from "../../state/m3Store";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
 import { BUNDLED_JETBRAINS_MONO_FAMILY, FONT_CODE, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
 import { HIGHLIGHT_COLOR } from "../../theme/blend";
 import { activeTheme, themeColor } from "../../theme/themeStore";
@@ -336,7 +337,7 @@ export function MarkdownRenderer(props: MarkdownRendererProps) {
       // with GitHub Light (#24292e) / Dark (#c9d1d9) base syntax color (`globals.css:1497`).
       codeBlockCode: {
         padding: 0,
-        fontFamily: FONT_CODE,
+        fontFamily: resolvedCodeFontFamily(),
         fontSize: typo.codeBlockSize,
         lineHeight: typo.codeBlockLineHeight,
         color: activeTheme().type === "dark" ? GITHUB_DARK_SYNTAX.text : GITHUB_LIGHT_SYNTAX.text,

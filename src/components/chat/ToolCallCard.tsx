@@ -18,6 +18,7 @@ import { tr } from "../../i18n";
 import { openChatFile, popupChatFileMenu, showInSidebar } from "../../state/app/chatFiles";
 import { openToolPayloadLightbox } from "../../state/lightboxStore";
 import { isBlockOpen, toggleBlock } from "../../state/openBlockStore";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
 import { FONT, FONT_CODE, RADIUS, SPACE } from "../../theme/scale";
 import { activeTheme, themeColor } from "../../theme/themeStore";
 import type { SoloToolCall } from "../../transport/types";
@@ -59,7 +60,7 @@ export function ToolCallCard(props: { toolCall: SoloToolCall; blockKey: string; 
     <Text style={{ flexShrink: strong ? 1 : 0, minWidth: 0, fontSize: FONT.sm, color: muted(), numberOfLines: 1, textOverflow: "ellipsis", ...(strong ? { fontWeight: "500" as const } : {}) }}>{text}</Text>
   );
   const code = (text: string, color: () => string): JSX.Element => (
-    <Text style={{ fontFamily: FONT_CODE, fontSize: FONT["13"], lineHeight: 18, color: color() }}>{text}</Text>
+    <Text style={{ fontFamily: resolvedCodeFontFamily(), fontSize: FONT["13"], lineHeight: 18, color: color() }}>{text}</Text>
   );
 
   return (
@@ -100,7 +101,7 @@ export function ToolCallCard(props: { toolCall: SoloToolCall; blockKey: string; 
               }}
             >
               <Icon name={classifyFileTypeIcon(file())} size={12} color={themeColor("chat-input-chip-icon", tokens().textTertiary)} />
-              <Text style={{ flexShrink: 1, minWidth: 0, fontFamily: FONT_CODE, fontSize: FONT["13"], lineHeight: 18, color: themeColor("chat-input-chip-text", tokens().textPrimary), numberOfLines: 1, textOverflow: "ellipsis" }}>
+              <Text style={{ flexShrink: 1, minWidth: 0, fontFamily: resolvedCodeFontFamily(), fontSize: FONT["13"], lineHeight: 18, color: themeColor("chat-input-chip-text", tokens().textPrimary), numberOfLines: 1, textOverflow: "ellipsis" }}>
                 {row().text ?? ""}
               </Text>
             </View>
@@ -122,7 +123,7 @@ export function ToolCallCard(props: { toolCall: SoloToolCall; blockKey: string; 
 
       <If when={open() ? null : row().rawCommand}>
         {(command) => (
-          <Text style={{ paddingLeft: 30, paddingRight: 8, paddingBottom: 3, fontFamily: FONT_CODE, fontSize: FONT.xs, lineHeight: 18, color: muted(), numberOfLines: 1, textOverflow: "ellipsis" }}>
+          <Text style={{ paddingLeft: 30, paddingRight: 8, paddingBottom: 3, fontFamily: resolvedCodeFontFamily(), fontSize: FONT.xs, lineHeight: 18, color: muted(), numberOfLines: 1, textOverflow: "ellipsis" }}>
             {command().replace(/\s*\n\s*/g, " ")}
           </Text>
         )}

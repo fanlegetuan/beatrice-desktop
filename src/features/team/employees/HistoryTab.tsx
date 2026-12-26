@@ -13,7 +13,8 @@ import { reportSilentError } from "../../../state/diagnosticsStore";
 import { employeeRevisionsById, loadEmployeeRevisions } from "../../../state/employeePageStore";
 import { inspectTeamRunAction } from "../../../state/teamP2Store";
 import { resolveActorAvatar } from "../../../team/spaceCatalog";
-import { FONT, FONT_CODE, RADIUS, SPACE, WEIGHT } from "../../../theme/scale";
+import { resolvedCodeFontFamily } from "../../../theme/fontPreferences";
+import { FONT, RADIUS, SPACE, WEIGHT } from "../../../theme/scale";
 import { activeTheme, themeColor } from "../../../theme/themeStore";
 import { Card, FullDivider, Hint, PillButton, paint } from "../../settings/SettingsKit";
 import { TeamAvatarBadge } from "../TeamNavBits";
@@ -183,7 +184,7 @@ function TextDiff(props: { before: string; after: string }): JSX.Element {
       <Each of={lines} key="index">
         {(line) => (
           <View style={{ paddingHorizontal: SPACE["3"], backgroundColor: back(line().kind) }}>
-            <Text style={{ fontFamily: FONT_CODE, fontSize: FONT.xs, lineHeight: 19, color: color(line().kind) }}>{`${line().kind === "add" ? "+" : line().kind === "del" ? "-" : " "} ${line().text}`}</Text>
+            <Text style={{ fontFamily: resolvedCodeFontFamily(), fontSize: FONT.xs, lineHeight: 19, color: color(line().kind) }}>{`${line().kind === "add" ? "+" : line().kind === "del" ? "-" : " "} ${line().text}`}</Text>
           </View>
         )}
       </Each>

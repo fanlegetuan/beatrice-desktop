@@ -12,7 +12,8 @@ import { Icon } from "../../../components/Icon";
 import { beatriceTooltip } from "../../../components/ui";
 import { tr, trVars } from "../../../i18n";
 import { themeShadow } from "../../../theme/elevation";
-import { FONT, FONT_CODE, MOTION, RADIUS, SPACE } from "../../../theme/scale";
+import { resolvedCodeFontFamily } from "../../../theme/fontPreferences";
+import { FONT, MOTION, RADIUS, SPACE } from "../../../theme/scale";
 import { activeTheme, themeColor } from "../../../theme/themeStore";
 import { ImageDiffPreview } from "./ImageDiffPreview";
 import {
@@ -123,7 +124,7 @@ function HunkSeparator(props: { count: number }) {
           width: 20,
           flexShrink: 0,
           textAlign: "center",
-          fontFamily: FONT_CODE,
+          fontFamily: resolvedCodeFontFamily(),
           fontSize: FONT["11"],
           lineHeight: 20,
           color: themeColor("text-tertiary", tokens().textTertiary),
@@ -133,7 +134,7 @@ function HunkSeparator(props: { count: number }) {
       </Text>
       <Text
         style={{
-          fontFamily: FONT_CODE,
+          fontFamily: resolvedCodeFontFamily(),
           fontSize: FONT["11"],
           lineHeight: 20,
           color: themeColor("text-tertiary", tokens().textTertiary),
@@ -286,7 +287,7 @@ function CodeLineText(props: {
         else={
           <Text
             style={{
-              fontFamily: FONT_CODE,
+              fontFamily: resolvedCodeFontFamily(),
               fontSize: FONT["11"],
               lineHeight: 20,
               color: colors().fg,
@@ -307,7 +308,7 @@ function CodeLineText(props: {
             >
               <Text
                 style={{
-                  fontFamily: FONT_CODE,
+                  fontFamily: resolvedCodeFontFamily(),
                   fontSize: FONT["11"],
                   lineHeight: 20,
                   color: colors().fg,
@@ -324,7 +325,7 @@ function CodeLineText(props: {
         <Text
           style={{
             marginLeft: SPACE["2"],
-            fontFamily: FONT_CODE,
+            fontFamily: resolvedCodeFontFamily(),
             fontSize: FONT["11"],
             lineHeight: 20,
             color: themeColor("text-tertiary", tokens().textTertiary),
@@ -362,7 +363,7 @@ function UnifiedLineRow(props: {
           borderColor: themeColor("border-default", tokens().borderDefault),
           paddingHorizontal: SPACE["2"],
           textAlign: "right",
-          fontFamily: FONT_CODE,
+          fontFamily: resolvedCodeFontFamily(),
           fontSize: FONT["11"],
           lineHeight: 20,
           color: themeColor("diff-line-num", tokens().textTertiary),
@@ -378,7 +379,7 @@ function UnifiedLineRow(props: {
           borderColor: themeColor("border-default", tokens().borderDefault),
           paddingHorizontal: SPACE["2"],
           textAlign: "right",
-          fontFamily: FONT_CODE,
+          fontFamily: resolvedCodeFontFamily(),
           fontSize: FONT["11"],
           lineHeight: 20,
           color: themeColor("diff-line-num", tokens().textTertiary),
@@ -391,7 +392,7 @@ function UnifiedLineRow(props: {
           width: 20,
           flexShrink: 0,
           textAlign: "center",
-          fontFamily: FONT_CODE,
+          fontFamily: resolvedCodeFontFamily(),
           fontSize: FONT["11"],
           lineHeight: 20,
           color: colors().fg,
@@ -451,7 +452,7 @@ function SplitCellView(props: {
           borderColor: themeColor("border-default", tokens().borderDefault),
           paddingHorizontal: SPACE["2"],
           textAlign: "right",
-          fontFamily: FONT_CODE,
+          fontFamily: resolvedCodeFontFamily(),
           fontSize: FONT["11"],
           lineHeight: 20,
           color: themeColor("diff-line-num", tokens().textTertiary),
@@ -464,7 +465,7 @@ function SplitCellView(props: {
           width: 20,
           flexShrink: 0,
           textAlign: "center",
-          fontFamily: FONT_CODE,
+          fontFamily: resolvedCodeFontFamily(),
           fontSize: FONT["11"],
           lineHeight: 20,
           color: fg(),

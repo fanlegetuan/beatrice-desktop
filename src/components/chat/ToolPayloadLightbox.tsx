@@ -17,7 +17,8 @@ import {
 } from "../../state/lightboxStore";
 import { shownHere } from "../../state/frontWindow";
 import { lightboxOverlayColor, themeShadow } from "../../theme/elevation";
-import { FONT, FONT_CODE, LINE_HEIGHT, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
+import { FONT, LINE_HEIGHT, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
 import { activeTheme, themeColor } from "../../theme/themeStore";
 import { Icon } from "../Icon";
 import { beatriceTooltip, showToast } from "../ui";
@@ -369,7 +370,7 @@ export function ToolPayloadLightbox() {
                         <Text
                           testID="tool-payload-lightbox-text-readonly"
                           style={{
-                            fontFamily: FONT_CODE,
+                            fontFamily: resolvedCodeFontFamily(),
                             fontSize: FONT["13"],
                             lineHeight: LINE_HEIGHT.sm,
                             color: cardText(),
@@ -395,7 +396,7 @@ export function ToolPayloadLightbox() {
                         borderColor: codeBorder(),
                         backgroundColor: codeBg(),
                         padding: SPACE["3"],
-                        fontFamily: FONT_CODE,
+                        fontFamily: resolvedCodeFontFamily(),
                         fontSize: FONT["13"],
                         lineHeight: LINE_HEIGHT.sm,
                         color: cardText(),
@@ -423,7 +424,7 @@ export function ToolPayloadLightbox() {
                         <Text
                           testID="tool-payload-lightbox-json-input"
                           style={{
-                            fontFamily: FONT_CODE,
+                            fontFamily: resolvedCodeFontFamily(),
                             fontSize: FONT["13"],
                             lineHeight: LINE_HEIGHT.sm,
                             color: cardText(),
@@ -455,7 +456,7 @@ export function ToolPayloadLightbox() {
                           <Text
                             testID="tool-payload-lightbox-json-result"
                             style={{
-                              fontFamily: FONT_CODE,
+                              fontFamily: resolvedCodeFontFamily(),
                               fontSize: FONT["13"],
                               lineHeight: LINE_HEIGHT.sm,
                               color: cardText(),

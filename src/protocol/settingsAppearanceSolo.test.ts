@@ -1,6 +1,8 @@
 import "../i18n/all";
 import { Storage } from "nsh";
 import { expect, open, test } from "nsh/test";
+import { resolvedCodeFontFamily, resolvedUiFontFamily } from "../theme/fontPreferences";
+import { FONT_CODE, FONT_UI } from "../theme/scale";
 import { waitUntil } from "./fixtures/waitUntil";
 import {
   DEFAULT_LEFT_SIDEBAR_WIDTH,
@@ -487,7 +489,32 @@ test("M5 Batch 2 UI harness: FontFamilyPicker presets/custom/reset, font size in
   await app.press("id:settings-font-ui-family-reset");
   expect(app.texts().join("\n")).toContain("Inter（默认）");
 
-  // 2) Code font size numeric input + reset button
+  // 2) Code font family picker (preset, unquoted custom font, reset) reacts live across code/diff/editor consumers
+  const readResolvedCodeFont = () =>
+    (app.texts().find((t) => t.startsWith("codeFont:")) ?? "").slice("codeFont:".length);
+  const defaultHarnessCodeFont = readResolvedCodeFont();
+  expect(defaultHarnessCodeFont.length).toBeGreaterThan(0);
+  await app.press("id:settings-font-code-family-trigger");
+  await app.waitFor("id:settings-font-code-family-preset-jetbrainsMono");
+  await app.press("id:settings-font-code-family-preset-jetbrainsMono");
+  expect(readResolvedCodeFont()).toBe(
+    `${CODE_FONT_PRESETS[1].family}, ${defaultHarnessCodeFont}`,
+  );
+
+  await app.press("id:settings-font-code-family-trigger");
+  await app.waitFor("id:settings-font-code-family-custom-input");
+  await app.clear("id:settings-font-code-family-custom-input");
+  await app.type("id:settings-font-code-family-custom-input", "Maple Mono NF CN");
+  await app.press("id:settings-font-code-family-custom-apply");
+  expect(readResolvedCodeFont()).toBe(`Maple Mono NF CN, ${defaultHarnessCodeFont}`);
+  expect(app.shows("id:markdown-code-block-text")).toBe(true);
+  expect(app.shows("id:markdown-diff-block")).toBe(true);
+  expect(app.shows("id:harness-code-editor")).toBe(true);
+
+  await app.press("id:settings-font-code-family-reset");
+  expect(readResolvedCodeFont()).toBe(defaultHarnessCodeFont);
+
+  // 3) Code font size numeric input + reset button
   await app.clear("id:settings-font-code-size-input");
   await app.type("id:settings-font-code-size-input", "18");
   await app.submit("id:settings-font-code-size-input");
@@ -522,4 +549,24 @@ test("M5 Batch 2 UI harness: FontFamilyPicker presets/custom/reset, font size in
   await app.press("id:settings-solo-idle-archive-trigger");
   await app.waitFor("id:settings-solo-idle-archive-opt-default");
   await app.press("id:settings-solo-idle-archive-opt-default");
+});
+
+test("resolvedCodeFontFamily and resolvedUiFontFamily stay reactive to font preference overrides", () => {
+  resetSettingsAppearanceSoloPrefs();
+  expect(resolvedCodeFontFamily()).toBe(FONT_CODE);
+  expect(resolvedUiFontFamily()).toBe(FONT_UI);
+
+  setCodeFontFamilyPref("Maple Mono NF CN");
+  expect(resolvedCodeFontFamily()).toBe(`Maple Mono NF CN, ${FONT_CODE}`);
+
+  setCodeFontFamilyPref(CODE_FONT_PRESETS[1].family);
+  expect(resolvedCodeFontFamily()).toBe(`${CODE_FONT_PRESETS[1].family}, ${FONT_CODE}`);
+
+  setUiFontFamilyPref("Microsoft YaHei UI");
+  expect(resolvedUiFontFamily()).toBe(`Microsoft YaHei UI, ${FONT_UI}`);
+
+  resetCodeFontFamilyPref();
+  resetUiFontFamilyPref();
+  expect(resolvedCodeFontFamily()).toBe(FONT_CODE);
+  expect(resolvedUiFontFamily()).toBe(FONT_UI);
 });

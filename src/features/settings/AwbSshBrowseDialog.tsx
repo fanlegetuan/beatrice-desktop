@@ -28,7 +28,8 @@ import { addSshProject, selectWorkspace } from "../../state/app/workspaceActions
 import { reportSilentError } from "../../state/diagnosticsStore";
 import { shownHere } from "../../state/frontWindow";
 import { modalOverlayColor, themeShadow } from "../../theme/elevation";
-import { FONT, FONT_CODE, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
+import { FONT, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
 import { activeTheme, themeColor } from "../../theme/themeStore";
 import { browseSshRemoteDir, statSshRemotePath } from "../../transport/nodeM3/workspaceFsApi";
 import { addSshProjectRpc } from "../../transport/nodeP2Client";
@@ -665,7 +666,7 @@ export function AwbSshBrowseDialog(props: AwbSshBrowseDialogProps) {
                     backgroundColor: "transparent",
                     paddingHorizontal: SPACE["2"],
                     fontSize: FONT["13"],
-                    fontFamily: FONT_CODE,
+                    fontFamily: resolvedCodeFontFamily(),
                     color: themeColor("text-primary", tokens().textPrimary),
                     placeholderColor: themeColor("settings-input-placeholder", tokens().textTertiary),
                   }}

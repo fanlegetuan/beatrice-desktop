@@ -8,8 +8,7 @@ import { TextView, type TextViewBlock, type TextViewInline, type TextViewTable }
 import { Mermaid } from "beatrice-native";
 import character from "../../../../assets/brand/share-character.jpg";
 import { reportSilentError } from "../../../state/diagnosticsStore";
-import { buildPreviewFontFamily, uiFontFamily } from "../../../theme/fontPreferences";
-import { FONT_CODE, FONT_UI } from "../../../theme/scale";
+import { resolvedCodeFontFamily, resolvedUiFontFamily } from "../../../theme/fontPreferences";
 import { activeTheme, themeColor } from "../../../theme/themeStore";
 import type { SoloMessage } from "../../../transport/types";
 import { BRAND_ASSETS } from "../../BrandLockup";
@@ -175,7 +174,7 @@ async function drawFooter(cx: CanvasRenderingContext2D, layout: ShareLayout): Pr
   cx.drawImage(logo, x + CHARACTER_SIZE + 8, y + (CHARACTER_SIZE - LOGO_HEIGHT) / 2, logoWidth, LOGO_HEIGHT);
 }
 
-const shareFonts = () => ({ ui: buildPreviewFontFamily(uiFontFamily(), FONT_UI), code: FONT_CODE });
+const shareFonts = () => ({ ui: resolvedUiFontFamily(), code: resolvedCodeFontFamily() });
 const createLayoutMeasure = (): Measure => createMeasure(new OffscreenCanvas(1, 1).getContext("2d"));
 
 /** `width`: how wide it is in the chat; it becomes no wider than its text needs. */

@@ -11,7 +11,8 @@ import { connectionMode, credentials, refreshCurrentCredentials, saveActiveSpace
 import { addVcsConnectionAction, removeVcsConnectionAction, spaceVcsConnections, updateVcsNamespaceAction } from "../../../state/teamP1Store";
 import { lastRotatedVcsSecret, manageSquadSkillTemplateSpaceP2Action } from "../../../state/teamP2Store";
 import { spaceStatuses } from "../../../state/teamSpaceSettingsStore";
-import { FONT, FONT_CODE, RADIUS, SPACE, WEIGHT } from "../../../theme/scale";
+import { resolvedCodeFontFamily } from "../../../theme/fontPreferences";
+import { FONT, RADIUS, SPACE, WEIGHT } from "../../../theme/scale";
 import type { SpaceVcsConnection } from "../../../transport/teamP1Client";
 import { copyTextToClipboard } from "../../../utils/clipboard";
 import { DialogActions, SettingsDialog } from "../../settings/SettingsDialog";
@@ -138,7 +139,7 @@ function WebhookDialog(props: { connection: SpaceVcsConnection; onClose: () => v
         <Hint text={tr(`teamVcs.code.${key}`)} />
       </View>
       <View testID={`vcs-${key}`} style={{ flex: 1, minWidth: 0, borderRadius: 4, paddingHorizontal: SPACE["2"], paddingVertical: SPACE["1"], backgroundColor: paint.chip() }}>
-        <Text style={{ fontFamily: FONT_CODE, fontSize: FONT.xs, color: paint.primary(), numberOfLines: 1, textOverflow: "ellipsis" }}>{value}</Text>
+        <Text style={{ fontFamily: resolvedCodeFontFamily(), fontSize: FONT.xs, color: paint.primary(), numberOfLines: 1, textOverflow: "ellipsis" }}>{value}</Text>
       </View>
       <PillButton testID={`vcs-${key}-copy`} size="sm" label={tr("teamVcs.code.copy")} onPress={() => void copy(value)} />
     </View>

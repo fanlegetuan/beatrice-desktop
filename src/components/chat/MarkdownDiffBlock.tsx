@@ -14,7 +14,8 @@
  */
 import { Scroll, Text, View, computed } from "nsh";
 import { trVars } from "../../i18n";
-import { FONT, FONT_CODE, RADIUS, SPACE } from "../../theme/scale";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
+import { FONT, RADIUS, SPACE } from "../../theme/scale";
 import { activeTheme, themeColor } from "../../theme/themeStore";
 import { computeChatTypographyScale } from "../../state/models/chatLayoutModel";
 import {
@@ -95,7 +96,7 @@ export function MarkdownDiffBlock(props: MarkdownDiffBlockProps) {
             >
               <Text
                 style={{
-                  fontFamily: FONT_CODE,
+                  fontFamily: resolvedCodeFontFamily(),
                   fontSize: typo().diffCodeSize,
                   lineHeight: typo().diffCodeLineHeight,
                   color: lineNumColor(),
@@ -113,7 +114,7 @@ export function MarkdownDiffBlock(props: MarkdownDiffBlockProps) {
             >
               <Text
                 style={{
-                  fontFamily: FONT_CODE,
+                  fontFamily: resolvedCodeFontFamily(),
                   fontSize: typo().diffCodeSize,
                   lineHeight: typo().diffCodeLineHeight,
                   color: rowFg(line().type),
@@ -125,7 +126,7 @@ export function MarkdownDiffBlock(props: MarkdownDiffBlockProps) {
             <View style={{ flexGrow: 1, flexShrink: 0, paddingRight: SPACE["3"] }}>
               <Text
                 style={{
-                  fontFamily: FONT_CODE,
+                  fontFamily: resolvedCodeFontFamily(),
                   fontSize: typo().diffCodeSize,
                   lineHeight: typo().diffCodeLineHeight,
                   color: rowFg(line().type),

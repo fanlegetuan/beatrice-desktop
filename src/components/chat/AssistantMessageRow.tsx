@@ -13,7 +13,8 @@ import { cardTasksOf } from "../../agent/tasks/sessionTasks";
 import { tr } from "../../i18n";
 import { showInSidebar } from "../../state/app/chatFiles";
 import type { TurnChangesRecord } from "../../state/soloInteractionStore";
-import { FONT, FONT_CODE, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
+import { FONT, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
 import { activeTheme, themeColor, wallpaperMode, withBackdropAlpha } from "../../theme/themeStore";
 import type { SoloMessage } from "../../transport/types";
 import { WorkGroupBlock } from "./WorkGroupBlock";
@@ -343,7 +344,7 @@ export function AssistantMessageRow(props: AssistantMessageRowProps) {
             >
               <Text
                 style={{
-                  fontFamily: FONT_CODE,
+                  fontFamily: resolvedCodeFontFamily(),
                   fontSize: FONT["13"],
                   lineHeight: 19,
                   color: themeColor("text-primary", tokens().textPrimary),

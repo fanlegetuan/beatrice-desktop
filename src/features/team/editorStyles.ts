@@ -4,7 +4,8 @@
  * [POS]:    `src/features/team/`, for `commentEditors.tsx`. Upstream: `RICH_EDITOR_CLASS` in `comments/richMarkdown.tsx`.
  */
 import { HIGHLIGHT_COLOR } from "../../theme/blend";
-import { BUNDLED_JETBRAINS_MONO_FAMILY, FONT, FONT_CODE, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
+import { BUNDLED_JETBRAINS_MONO_FAMILY, FONT, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
 import { themeColor } from "../../theme/themeStore";
 import { paint } from "../settings/SettingsKit";
 
@@ -36,7 +37,7 @@ export function editorStyles() {
       taskList: { gap: SPACE["1"] },
       listItem: { gap: SPACE["1"] },
       blockquote: { gap: SPACE["2"], paddingLeft: SPACE["3"], borderLeftWidth: 2, borderColor: border, color: paint.secondary() },
-      codeBlock: { paddingHorizontal: SPACE["3"], paddingVertical: SPACE["2.5"], borderRadius: RADIUS.lg, borderWidth: 1, borderColor: themeColor("msg-code-block-border", border), backgroundColor: themeColor("msg-code-block-bg", paint.chip()), fontFamily: FONT_CODE, fontSize: FONT["13"], lineHeight: 20 },
+      codeBlock: { paddingHorizontal: SPACE["3"], paddingVertical: SPACE["2.5"], borderRadius: RADIUS.lg, borderWidth: 1, borderColor: themeColor("msg-code-block-border", border), backgroundColor: themeColor("msg-code-block-bg", paint.chip()), fontFamily: resolvedCodeFontFamily(), fontSize: FONT["13"], lineHeight: 20 },
       horizontalRule: { height: 1, marginVertical: SPACE["2"], backgroundColor: border },
       tableCell: cell,
       tableHeader: { ...cell, backgroundColor: paint.chip(), fontWeight: WEIGHT.semibold },

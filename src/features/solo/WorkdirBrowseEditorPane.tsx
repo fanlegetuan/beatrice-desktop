@@ -13,6 +13,7 @@ import {
   type FileEditorScope,
 } from "../../state/fileEditorDraftStore";
 import { openImageLightbox } from "../../state/lightboxStore";
+import { codeFontSize, resolvedCodeFontFamily } from "../../theme/fontPreferences";
 import { activeTheme } from "../../theme/themeStore";
 
 export type BrowseTabLoadState = "loading" | "ready" | "error" | "truncated" | "binary";
@@ -307,6 +308,8 @@ export function WorkdirBrowseEditorPane(props: {
                                 value={view().draft}
                                 language={tab().path}
                                 lineNumbers
+                                fontFamily={resolvedCodeFontFamily()}
+                                fontSize={codeFontSize()}
                                 onChange={({ value }) => {
                                   recordFileEditorInput(scopeForTab(tab()), value);
                                 }}

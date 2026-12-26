@@ -7,6 +7,7 @@ import { tr } from "../../i18n";
 import { hasOpenModal, settingsOpen } from "../../state/app/coreSignals";
 import type { FileEditorConflict } from "../../state/fileEditorDraftStore";
 import { openImageLightbox, openMermaidLightbox } from "../../state/lightboxStore";
+import { codeFontSize, resolvedCodeFontFamily } from "../../theme/fontPreferences";
 import { activeTheme } from "../../theme/themeStore";
 import { InlineHtmlPreview } from "./files/InlineHtmlPreview";
 import { isHtmlFilePath } from "./files/fileBrowserViewsModel";
@@ -210,6 +211,8 @@ export function FilePreviewPane(props: FilePreviewPaneProps) {
                                           value={props.editorDraft()}
                                           language={props.selectedFilePath() || "plaintext"}
                                           lineNumbers
+                                          fontFamily={resolvedCodeFontFamily()}
+                                          fontSize={codeFontSize()}
                                           onChange={({ value }) => props.onChangeDraft(value)}
                                           style={{ flex: 1 }}
                                         />

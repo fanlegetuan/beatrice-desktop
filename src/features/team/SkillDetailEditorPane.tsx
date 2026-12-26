@@ -11,7 +11,8 @@ import { Icon } from "../../components/Icon";
 import { MarkdownRenderer } from "../../components/chat/MarkdownRenderer";
 import { tr, trVars } from "../../i18n";
 import { skillDetailLoading } from "../../state/teamWaveCStore";
-import { BUNDLED_JETBRAINS_MONO_FAMILY, FONT, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
+import { codeFontSize, resolvedCodeFontFamily } from "../../theme/fontPreferences";
+import { FONT, RADIUS, SPACE, WEIGHT } from "../../theme/scale";
 import { activeTheme, themeColor } from "../../theme/themeStore";
 import { TeamDialogShell } from "./TeamDialogShell";
 import type { SkillDetailController } from "./skillDetailController";
@@ -40,7 +41,7 @@ export function SkillDetailEditorPane(props: { ctrl: SkillDetailController }) {
           <Text
             testID="team-skill-active-file-path"
             style={{
-              fontFamily: BUNDLED_JETBRAINS_MONO_FAMILY,
+              fontFamily: resolvedCodeFontFamily(),
               fontSize: FONT.xs,
               color: themeColor("text-secondary", tokens().textSecondary),
               numberOfLines: 1,
@@ -218,8 +219,8 @@ export function SkillDetailEditorPane(props: { ctrl: SkillDetailController }) {
                 borderWidth: 1,
                 borderColor: themeColor("border-default", tokens().borderDefault),
                 backgroundColor: themeColor("surface-elevated", tokens().surfaceElevated),
-                fontFamily: BUNDLED_JETBRAINS_MONO_FAMILY,
-                fontSize: FONT["13"],
+                fontFamily: resolvedCodeFontFamily(),
+                fontSize: Math.max(10, codeFontSize() - 1),
                 lineHeight: 21,
                 color: themeColor("text-primary", tokens().textPrimary),
                 placeholderColor: themeColor("text-tertiary", tokens().textTertiary),

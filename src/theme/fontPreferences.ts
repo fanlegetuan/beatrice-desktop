@@ -1,9 +1,10 @@
 /**
  * [INPUT]:  User font override values (UI, code, terminal family & size).
- * [OUTPUT]: Reactive font preference signals, presets, limits, clamp/format helpers (`buildPreviewFontFamily`).
+ * [OUTPUT]: Reactive font preference signals, presets, limits, clamp/format helpers (`buildPreviewFontFamily`, `resolvedUiFontFamily`, `resolvedCodeFontFamily`).
  * [POS]:    `src/theme/` (L6), shared by `themeStore.ts`, `settingsAppearanceSoloModel.ts`, and UI layouts.
  */
 import { signal } from "nsh";
+import { FONT_CODE, FONT_UI } from "./scale";
 
 export interface FontPreset {
   id: string;
@@ -167,3 +168,13 @@ export const terminalFontFamily = signal<string>("");
 export const uiFontSize = signal<number>(DEFAULT_UI_FONT_SIZE);
 export const codeFontSize = signal<number>(DEFAULT_CODE_FONT_SIZE);
 export const terminalFontSize = signal<number>(DEFAULT_TERMINAL_FONT_SIZE);
+
+/** Reactive UI font stack (`uiFontFamily()` prepended before platform `FONT_UI` fallback). */
+export function resolvedUiFontFamily(): string {
+  return buildPreviewFontFamily(uiFontFamily(), FONT_UI);
+}
+
+/** Reactive code font stack (`codeFontFamily()` prepended before platform `FONT_CODE` fallback). */
+export function resolvedCodeFontFamily(): string {
+  return buildPreviewFontFamily(codeFontFamily(), FONT_CODE);
+}

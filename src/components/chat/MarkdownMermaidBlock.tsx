@@ -14,7 +14,8 @@ import { Mermaid } from "beatrice-native";
 import { tr } from "../../i18n";
 import { reportSilentError } from "../../state/diagnosticsStore";
 import { openMermaidLightbox } from "../../state/lightboxStore";
-import { FONT, FONT_CODE, RADIUS, SPACE } from "../../theme/scale";
+import { resolvedCodeFontFamily } from "../../theme/fontPreferences";
+import { FONT, RADIUS, SPACE } from "../../theme/scale";
 import { activeTheme, themeColor } from "../../theme/themeStore";
 import { Icon } from "../Icon";
 import { ActionContextMenu, beatriceTooltip, showToast } from "../ui";
@@ -212,7 +213,7 @@ export function MarkdownMermaidBlock(props: MarkdownMermaidBlockProps) {
                 <Scroll horizontal style={{ width: "100%" }}>
                   <Text
                     style={{
-                      fontFamily: FONT_CODE,
+                      fontFamily: resolvedCodeFontFamily(),
                       fontSize: FONT.sm,
                       lineHeight: 21,
                       color: primaryFg(),
@@ -270,7 +271,7 @@ export function MarkdownMermaidBlock(props: MarkdownMermaidBlockProps) {
           <Scroll horizontal style={{ width: "100%" }}>
             <Text
               style={{
-                fontFamily: FONT_CODE,
+                fontFamily: resolvedCodeFontFamily(),
                 fontSize: FONT.sm,
                 lineHeight: 21,
                 color: primaryFg(),

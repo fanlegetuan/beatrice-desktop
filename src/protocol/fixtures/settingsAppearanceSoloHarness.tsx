@@ -5,13 +5,16 @@
  *   - `SoloTaskPreferencesSection` (default project + idle archive days)
  */
 import { mount, Scroll, signal, Text, View } from "nsh";
-import { Button } from "nsh/base";
+import { Button, Editor } from "nsh/base";
+import { MarkdownCodeBlock } from "../../components/chat/MarkdownCodeBlock";
+import { MarkdownDiffBlock } from "../../components/chat/MarkdownDiffBlock";
 import { AppToastHost } from "../../components/ui";
 import { AppearanceFontsSection } from "../../features/settings/AppearanceFontsSection";
 import { LayoutResetRow } from "../../features/settings/LayoutResetControl";
 import { SoloTaskPreferencesSection } from "../../features/settings/SoloTaskPreferencesSection";
 import { resetSettingsAppearanceSoloPrefs } from "../../features/settings/settingsAppearanceSoloModel";
 import { workspaces } from "../../state/app/coreSignals";
+import { codeFontSize, resolvedCodeFontFamily } from "../../theme/fontPreferences";
 
 resetSettingsAppearanceSoloPrefs();
 workspaces.set([
@@ -58,6 +61,22 @@ function HarnessRoot() {
           />
 
           <AppearanceFontsSection />
+
+          <View style={{ gap: 8 }}>
+            <Text testID="harness-resolved-code-font">{`codeFont:${resolvedCodeFontFamily()}`}</Text>
+            <MarkdownCodeBlock code={"const x = 42;\n"} language="ts" />
+            <MarkdownDiffBlock raw={"-const x = 1;\n+const x = 42;\n"} />
+            <View style={{ height: 84 }}>
+              <Editor
+                testID="harness-code-editor"
+                value={"const x = 42;\n"}
+                language="typescript"
+                fontFamily={resolvedCodeFontFamily()}
+                fontSize={codeFontSize()}
+                style={{ flex: 1 }}
+              />
+            </View>
+          </View>
         </View>
       </Scroll>
       <AppToastHost />
