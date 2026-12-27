@@ -419,7 +419,7 @@ export async function startCodexRuntime(params: {
       await rpcCall(
         "initialize",
         {
-          clientInfo: { name: "beatrice-nsh", title: "Beatrice", version: "0.1.0" },
+          clientInfo: { name: "beatrice-nsh", title: "Beatrice", version: "0.1.1" },
           capabilities: { experimentalApi: true },
         },
         { timeoutMs: 20_000 },

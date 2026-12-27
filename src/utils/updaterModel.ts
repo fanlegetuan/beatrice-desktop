@@ -126,7 +126,7 @@ export function resetUpdaterState(): void {
   updaterInstallScheduledOnQuit.set(false);
 }
 
-export function getAppVersionSummary(fallbackVersion = "0.1.0"): {
+export function getAppVersionSummary(fallbackVersion = "0.1.1"): {
   version: string;
   build: number | null;
   nshVersion: string;

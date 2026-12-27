@@ -277,7 +277,7 @@ export function WorkspaceTerminalView(props: { host: TerminalHost }) {
       } else if (cmd === "ls") {
         out += "nsh.json  App.tsx  ext/beatrice-native  src/  tools/\r\n";
       } else if (cmd === "uname") {
-        out += `${tr("app.title")} NSH (GPUI + beatrice-native 0.1.0)\r\n`;
+        out += `${tr("app.title")} NSH (GPUI + beatrice-native 0.1.1)\r\n`;
       } else if (cmd === "clear") {
         term.reset();
         setTabPtyBuffer(tab.id, "$ ");
